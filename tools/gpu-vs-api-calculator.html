@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Self-Hosted Cloud GPU vs LLM API Break-Even Calculator — TokenLedger</title>
+  <meta name="description" content="Calculate when renting RTX 4090, L40S, A100, or H100 cloud GPUs running vLLM beats paying per-token LLM APIs like OpenAI, Anthropic, or DeepSeek." />
+  <link rel="canonical" href="https://tokens.modelport.eu.cc/tools/gpu-vs-api-calculator.html" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <div id="sponsor-bar" class="sponsor-bar"></div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span>TokenLedger</a>
+      <nav class="main-nav">
+        <a href="/tools/token-cost-calculator.html">API Cost Calculator</a>
+        <a href="/tools/rag-agent-estimator.html">RAG &amp; Agent Cost</a>
+        <a href="/tools/prompt-minifier.html">JSON/Prompt Minifier</a>
+        <a href="/tools/gpu-vs-api-calculator.html">GPU vs API</a>
+        <a href="/compare/index.html">Model Comparisons</a>
+        <a href="/guides/index.html">Guides</a>
+        <a class="nav-cta" href="/advertise.html">Sponsor</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumbs"><a href="/">Home</a> / Self-Hosted Cloud GPU vs LLM API Break-Even</div>
+    <h1>Self-Hosted Cloud GPU vs LLM API Break-Even Calculator</h1>
+    <p class="lead">Renting GPUs looks cheap on paper until you account for idle hours, 24/7 uptime, and realistic batch utilization. Find the exact daily token threshold where self-hosting beats serverless APIs.</p>
+
+    <div class="card">
+      <div class="grid-3">
+        <div>
+          <label class="field-label" for="g-preset">GPU Instance Preset</label>
+          <select id="g-preset">
+            <option value="4090">1x RTX 4090 24GB (~$0.39/hr · 8B–14B models)</option>
+            <option value="l40s">1x NVIDIA L40S 48GB (~$0.89/hr · 32B models)</option>
+            <option value="a100">1x NVIDIA A100 80GB (~$1.49/hr · 70B Q4/FP8)</option>
+            <option value="h100" selected>1x NVIDIA H100 80GB (~$2.49/hr · 70B FP8 high-batch)</option>
+            <option value="8xh100">8x NVIDIA H100 Node (~$19.50/hr · DeepSeek/405B)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="g-hr">Cloud GPU Hourly Rate ($/hr)</label>
+          <input id="g-hr" type="number" step="0.05" min="0.1" value="2.49" />
+        </div>
+        <div>
+          <label class="field-label" for="g-hrs">Hours Online / Day (24 = Dedicated)</label>
+          <input id="g-hrs" type="number" min="1" max="24" value="24" />
+        </div>
+        <div>
+          <label class="field-label" for="g-tps">Sustained Output Throughput (tok/sec at avg batch)</label>
+          <input id="g-tps" type="number" min="10" value="450" />
+        </div>
+        <div>
+          <label class="field-label" for="g-daily-m">Your Daily Output Tokens (Millions / day)</label>
+          <input id="g-daily-m" type="number" step="0.5" min="0.1" value="8" />
+        </div>
+        <div>
+          <label class="field-label" for="g-api-rate">Comparable Blended API Price ($ / 1M output-eq tokens)</label>
+          <input id="g-api-rate" type="number" step="0.1" min="0.05" value="2.00" />
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="label">Monthly GPU Bill (30d)</div><div class="value num" id="g-gpu-mo">$0.00</div><div class="sub" id="g-util">0% capacity used</div></div>
+        <div class="kpi"><div class="label">Monthly API Bill (30d)</div><div class="value accent num" id="g-api-mo">$0.00</div><div class="sub">Pay-per-token</div></div>
+        <div class="kpi"><div class="label">Effective GPU $/1M Tokens</div><div class="value num" id="g-eff">$0.00</div><div class="sub">At your actual volume</div></div>
+        <div class="kpi"><div class="label">Break-Even Daily Volume</div><div class="value green num" id="g-be">0M/day</div><div class="sub" id="g-verdict">-</div></div>
+      </div>
+    </div>
+
+    <section class="featured-strip">
+      <div id="featured-partners"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>TokenLedger</strong> · Browser-only GPU &amp; LLM infrastructure math.</div>
+      <div class="footer-links"><a href="/">Home</a><a href="/tools/token-cost-calculator.html">API Cost</a><a href="/advertise.html">Advertise</a><a href="/privacy.html">Privacy</a></div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/models-data.js"></script>
+  <script src="/assets/js/site.js"></script>
+  <script>
+    (function () {
+      const presets = {
+        "4090": { hr: 0.39, tps: 140 },
+        "l40s": { hr: 0.89, tps: 240 },
+        "a100": { hr: 1.49, tps: 300 },
+        "h100": { hr: 2.49, tps: 450 },
+        "8xh100": { hr: 19.50, tps: 2600 }
+      };
+
+      const pEl = document.getElementById("g-preset");
+      const hrEl = document.getElementById("g-hr");
+      const hrsEl = document.getElementById("g-hrs");
+      const tpsEl = document.getElementById("g-tps");
+      const dailyEl = document.getElementById("g-daily-m");
+      const apiEl = document.getElementById("g-api-rate");
+
+      pEl.addEventListener("change", () => {
+        const p = presets[pEl.value];
+        hrEl.value = p.hr;
+        tpsEl.value = p.tps;
+        calc();
+      });
+
+      [hrEl, hrsEl, tpsEl, dailyEl, apiEl].forEach((el) => el.addEventListener("input", calc));
+
+      function calc() {
+        const hr = Math.max(0.01, Number(hrEl.value) || 0);
+        const hrs = Math.min(24, Math.max(1, Number(hrsEl.value) || 24));
+        const tps = Math.max(1, Number(tpsEl.value) || 1);
+        const dailyM = Math.max(0.01, Number(dailyEl.value) || 0.1);
+        const apiRate = Math.max(0.01, Number(apiEl.value) || 0.1);
+
+        const gpuDay = hr * hrs;
+        const gpuMonth = gpuDay * 30;
+        const apiMonth = dailyM * 30 * apiRate;
+        const maxDailyM = (tps * hrs * 3600) / 1e6;
+        const utilPct = Math.min(999, (dailyM / maxDailyM) * 100);
+        const effPer1M = gpuDay / dailyM;
+        const breakEvenDailyM = gpuDay / apiRate;
+
+        document.getElementById("g-gpu-mo").textContent = window.formatUSD(gpuMonth);
+        document.getElementById("g-api-mo").textContent = window.formatUSD(apiMonth);
+        document.getElementById("g-util").textContent = `${utilPct.toFixed(1)}% of max capacity (${maxDailyM.toFixed(1)}M/day cap)`;
+        document.getElementById("g-eff").textContent = window.formatUSD(effPer1M);
+        document.getElementById("g-be").textContent = `${breakEvenDailyM.toFixed(1)}M tok/day`;
+
+        const verdictEl = document.getElementById("g-verdict");
+        if (utilPct > 85) {
+          verdictEl.textContent = "Capacity exceeded — scale out or use serverless API";
+        } else if (gpuMonth < apiMonth) {
+          verdictEl.textContent = `Self-hosting wins (saves ${window.formatUSD(apiMonth - gpuMonth)}/mo)`;
+        } else {
+          verdictEl.textContent = `Serverless API wins (saves ${window.formatUSD(gpuMonth - apiMonth)}/mo)`;
+        }
+      }
+      calc();
+    })();
+  </script>
+</body>
+</html>

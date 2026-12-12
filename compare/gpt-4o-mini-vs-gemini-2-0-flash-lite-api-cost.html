@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPT-4o mini vs Gemini 2.0 Flash-Lite API Cost Comparison (2026) — TokenLedger</title>
+  <meta name="description" content="Compare GPT-4o mini ($0.15/$0.6) vs Gemini 2.0 Flash-Lite ($0.075/$0.3) monthly API costs with prompt caching, batch discounts, and real workload tables." />
+  <link rel="canonical" href="https://tokens.modelport.eu.cc/compare/gpt-4o-mini-vs-gemini-2-0-flash-lite-api-cost.html" />
+  <meta property="og:title" content="GPT-4o mini vs Gemini 2.0 Flash-Lite API Cost Comparison (2026) — TokenLedger" />
+  <meta property="og:description" content="Compare GPT-4o mini ($0.15/$0.6) vs Gemini 2.0 Flash-Lite ($0.075/$0.3) monthly API costs with prompt caching, batch discounts, and real workload tables." />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <div id="sponsor-bar" class="sponsor-bar"></div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span>TokenLedger</a>
+      <nav class="main-nav">
+        <a href="/tools/token-cost-calculator.html">API Cost Calculator</a>
+        <a href="/tools/rag-agent-estimator.html">RAG &amp; Agent Cost</a>
+        <a href="/tools/prompt-minifier.html">JSON/Prompt Minifier</a>
+        <a href="/tools/gpu-vs-api-calculator.html">GPU vs API</a>
+        <a href="/compare/index.html">Model Comparisons</a>
+        <a href="/guides/index.html">Guides</a>
+        <a class="nav-cta" href="/advertise.html">Sponsor</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <div class="breadcrumbs"><a href="/">Home</a> / <a href="/compare/index.html">Comparisons</a> / GPT-4o mini vs Gemini 2.0 Flash-Lite</div>
+      <h1>GPT-4o mini vs Gemini 2.0 Flash-Lite: API Cost &amp; Caching Comparison</h1>
+      <p class="lead">At a typical production volume (50M input + 15M output tokens/month), <strong>Gemini 2.0 Flash-Lite</strong> costs <strong>$8.25/mo</strong> vs <strong>$16.50/mo</strong> for <strong>GPT-4o mini</strong> — a <strong>50.0% cost difference</strong>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Spec</th><th>GPT-4o mini (OpenAI)</th><th>Gemini 2.0 Flash-Lite (Google)</th></tr></thead>
+          <tbody>
+            <tr><td>Input Price / 1M</td><td class="num">$0.15</td><td class="num">$0.075</td></tr>
+            <tr><td>Cached Input / 1M</td><td class="num">$0.075</td><td class="num">$0.02</td></tr>
+            <tr><td>Output Price / 1M</td><td class="num">$0.6</td><td class="num">$0.3</td></tr>
+            <tr><td>Context Window</td><td class="num">128k</td><td class="num">1M</td></tr>
+            <tr><td>Open Weights</td><td>Proprietary API</td><td>Proprietary API</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>Monthly Cost Across 4 Real Workloads</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Workload</th><th>GPT-4o mini</th><th>Gemini 2.0 Flash-Lite</th><th>Cost Winner</th></tr></thead>
+          <tbody><tr><td>Startup (10M in / 3M out)</td><td class="num">$3.30</td><td class="num">$1.65</td><td class="num" style="color:#4ade80;">Gemini 2.0 Flash-Lite saves $1.65</td></tr><tr><td>Growth SaaS (50M in / 15M out)</td><td class="num">$16.50</td><td class="num">$8.25</td><td class="num" style="color:#4ade80;">Gemini 2.0 Flash-Lite saves $8.25</td></tr><tr><td>Agent Heavy (200M in / 40M out)</td><td class="num">$54.00</td><td class="num">$27.00</td><td class="num" style="color:#4ade80;">Gemini 2.0 Flash-Lite saves $27.00</td></tr><tr><td>With 70% Prompt Caching (200M in / 40M out)</td><td class="num">$43.50</td><td class="num">$19.30</td><td class="num" style="color:#4ade80;">Gemini 2.0 Flash-Lite saves $24.20</td></tr></tbody>
+        </table>
+      </div>
+      <div class="card" style="margin-top:20px;">
+        <h3 style="margin-top:0;">Engineering Decision Rule</h3>
+        <p style="color:var(--muted);">Route high-volume classification, extraction, and first-draft steps to <strong>Gemini 2.0 Flash-Lite</strong>, and reserve <strong>GPT-4o mini</strong> strictly for high-leverage escalations or tasks where its specific strengths justify the $8.25/mo delta. Enable prompt caching whenever your system prompt + RAG context exceeds 1,024 tokens.</p>
+        <div class="btn-row">
+          <a class="btn" href="/tools/token-cost-calculator.html">Run Custom Token Volume -&gt;</a>
+          <a class="btn btn-secondary" href="/tools/rag-agent-estimator.html">Model Multi-Step Agent Loops</a>
+        </div>
+      </div>
+    
+    <section class="featured-strip">
+      <div id="featured-partners"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>TokenLedger</strong> · Free browser-only LLM API cost engineering tools.</div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/tools/token-cost-calculator.html">Calculator</a>
+        <a href="/models/index.html">Model Pricing</a>
+        <a href="/compare/index.html">Comparisons</a>
+        <a href="/guides/index.html">Guides</a>
+        <a href="/advertise.html">Advertise</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js"></script>
+</body>
+</html>

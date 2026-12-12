@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Llama 3.3 70B vs Qwen 3 235B MoE API Cost Comparison (2026) — TokenLedger</title>
+  <meta name="description" content="Compare Llama 3.3 70B ($0.2/$0.6) vs Qwen 3 235B MoE ($0.25/$0.95) monthly API costs with prompt caching, batch discounts, and real workload tables." />
+  <link rel="canonical" href="https://tokens.modelport.eu.cc/compare/llama-3-3-70b-vs-qwen-3-235b-api-cost.html" />
+  <meta property="og:title" content="Llama 3.3 70B vs Qwen 3 235B MoE API Cost Comparison (2026) — TokenLedger" />
+  <meta property="og:description" content="Compare Llama 3.3 70B ($0.2/$0.6) vs Qwen 3 235B MoE ($0.25/$0.95) monthly API costs with prompt caching, batch discounts, and real workload tables." />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <div id="sponsor-bar" class="sponsor-bar"></div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span>TokenLedger</a>
+      <nav class="main-nav">
+        <a href="/tools/token-cost-calculator.html">API Cost Calculator</a>
+        <a href="/tools/rag-agent-estimator.html">RAG &amp; Agent Cost</a>
+        <a href="/tools/prompt-minifier.html">JSON/Prompt Minifier</a>
+        <a href="/tools/gpu-vs-api-calculator.html">GPU vs API</a>
+        <a href="/compare/index.html">Model Comparisons</a>
+        <a href="/guides/index.html">Guides</a>
+        <a class="nav-cta" href="/advertise.html">Sponsor</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <div class="breadcrumbs"><a href="/">Home</a> / <a href="/compare/index.html">Comparisons</a> / Llama 3.3 70B vs Qwen 3 235B MoE</div>
+      <h1>Llama 3.3 70B vs Qwen 3 235B MoE: API Cost &amp; Caching Comparison</h1>
+      <p class="lead">At a typical production volume (50M input + 15M output tokens/month), <strong>Llama 3.3 70B</strong> costs <strong>$19.00/mo</strong> vs <strong>$26.75/mo</strong> for <strong>Qwen 3 235B MoE</strong> — a <strong>29.0% cost difference</strong>.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Spec</th><th>Llama 3.3 70B (Meta / Open)</th><th>Qwen 3 235B MoE (Alibaba / Open)</th></tr></thead>
+          <tbody>
+            <tr><td>Input Price / 1M</td><td class="num">$0.2</td><td class="num">$0.25</td></tr>
+            <tr><td>Cached Input / 1M</td><td class="num">$0.1</td><td class="num">$0.1</td></tr>
+            <tr><td>Output Price / 1M</td><td class="num">$0.6</td><td class="num">$0.95</td></tr>
+            <tr><td>Context Window</td><td class="num">128k</td><td class="num">128k</td></tr>
+            <tr><td>Open Weights</td><td>Yes (self-hostable / serverless)</td><td>Yes (self-hostable / serverless)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>Monthly Cost Across 4 Real Workloads</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Workload</th><th>Llama 3.3 70B</th><th>Qwen 3 235B MoE</th><th>Cost Winner</th></tr></thead>
+          <tbody><tr><td>Startup (10M in / 3M out)</td><td class="num">$3.80</td><td class="num">$5.35</td><td class="num" style="color:#4ade80;">Llama 3.3 70B saves $1.55</td></tr><tr><td>Growth SaaS (50M in / 15M out)</td><td class="num">$19.00</td><td class="num">$26.75</td><td class="num" style="color:#4ade80;">Llama 3.3 70B saves $7.75</td></tr><tr><td>Agent Heavy (200M in / 40M out)</td><td class="num">$64.00</td><td class="num">$88.00</td><td class="num" style="color:#4ade80;">Llama 3.3 70B saves $24.00</td></tr><tr><td>With 70% Prompt Caching (200M in / 40M out)</td><td class="num">$50.00</td><td class="num">$67.00</td><td class="num" style="color:#4ade80;">Llama 3.3 70B saves $17.00</td></tr></tbody>
+        </table>
+      </div>
+      <div class="card" style="margin-top:20px;">
+        <h3 style="margin-top:0;">Engineering Decision Rule</h3>
+        <p style="color:var(--muted);">Route high-volume classification, extraction, and first-draft steps to <strong>Llama 3.3 70B</strong>, and reserve <strong>Qwen 3 235B MoE</strong> strictly for high-leverage escalations or tasks where its specific strengths justify the $7.75/mo delta. Enable prompt caching whenever your system prompt + RAG context exceeds 1,024 tokens.</p>
+        <div class="btn-row">
+          <a class="btn" href="/tools/token-cost-calculator.html">Run Custom Token Volume -&gt;</a>
+          <a class="btn btn-secondary" href="/tools/rag-agent-estimator.html">Model Multi-Step Agent Loops</a>
+        </div>
+      </div>
+    
+    <section class="featured-strip">
+      <div id="featured-partners"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>TokenLedger</strong> · Free browser-only LLM API cost engineering tools.</div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/tools/token-cost-calculator.html">Calculator</a>
+        <a href="/models/index.html">Model Pricing</a>
+        <a href="/compare/index.html">Comparisons</a>
+        <a href="/guides/index.html">Guides</a>
+        <a href="/advertise.html">Advertise</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js"></script>
+</body>
+</html>

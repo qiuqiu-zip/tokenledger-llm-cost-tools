@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Model Routing: Save 65% Without Hurting Output Quality — TokenLedger</title>
+  <meta name="description" content="Build a two-tier cascade (fast cheap router + frontier escalation) to keep latency low and API bills predictable." />
+  <link rel="canonical" href="https://tokens.modelport.eu.cc/guides/model-routing-architecture-cost-savings.html" />
+  <meta property="og:title" content="LLM Model Routing: Save 65% Without Hurting Output Quality — TokenLedger" />
+  <meta property="og:description" content="Build a two-tier cascade (fast cheap router + frontier escalation) to keep latency low and API bills predictable." />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <div id="sponsor-bar" class="sponsor-bar"></div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span>TokenLedger</a>
+      <nav class="main-nav">
+        <a href="/tools/token-cost-calculator.html">API Cost Calculator</a>
+        <a href="/tools/rag-agent-estimator.html">RAG &amp; Agent Cost</a>
+        <a href="/tools/prompt-minifier.html">JSON/Prompt Minifier</a>
+        <a href="/tools/gpu-vs-api-calculator.html">GPU vs API</a>
+        <a href="/compare/index.html">Model Comparisons</a>
+        <a href="/guides/index.html">Guides</a>
+        <a class="nav-cta" href="/advertise.html">Sponsor</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+    <div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/index.html">Guides</a> / LLM Model Routing: Save 65% Without Hurting Output Quality</div>
+    <article class="prose">
+      <h1>LLM Model Routing: Save 65% Without Hurting Output Quality</h1>
+      <p class="lead">Build a two-tier cascade (fast cheap router + frontier escalation) to keep latency low and API bills predictable.</p>
+      <h2>The 80/20 Complexity Split</h2><p>In most production SaaS apps, 75–85% of user prompts are routine formatting, FAQ answers, or simple extractions that fast/open-weights models solve identically to frontier flagships.</p><h2>Two-Tier Cascade Pattern</h2><p>Use a sub-$0.30/1M model (DeepSeek V3, Gemini 2.5 Flash, or GPT-4o mini) as the default responder and escalate only when confidence checks fail or the task explicitly requires deep reasoning.</p>
+      <div class="card" style="margin-top:24px;">
+        <h3 style="margin-top:0;">Run the Numbers on Your Own Workload</h3>
+        <div class="btn-row">
+          <a class="btn" href="/tools/token-cost-calculator.html">Multi-Model Cost Calculator</a>
+          <a class="btn btn-secondary" href="/tools/gpu-vs-api-calculator.html">GPU vs API Break-Even</a>
+          <a class="btn btn-secondary" href="/tools/prompt-minifier.html">JSON/Prompt Minifier</a>
+        </div>
+      </div>
+    </article>
+  
+    <section class="featured-strip">
+      <div id="featured-partners"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>TokenLedger</strong> · Free browser-only LLM API cost engineering tools.</div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/tools/token-cost-calculator.html">Calculator</a>
+        <a href="/models/index.html">Model Pricing</a>
+        <a href="/compare/index.html">Comparisons</a>
+        <a href="/guides/index.html">Guides</a>
+        <a href="/advertise.html">Advertise</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js"></script>
+</body>
+</html>

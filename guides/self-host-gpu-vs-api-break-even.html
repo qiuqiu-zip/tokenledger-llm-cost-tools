@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Self-Hosting Cloud GPUs vs Serverless LLM APIs: Exact Break-Even Math — TokenLedger</title>
+  <meta name="description" content="When does renting an H100, A100, L40S, or RTX 4090 with vLLM beat paying per-token APIs? Complete utilization and break-even guide." />
+  <link rel="canonical" href="https://tokens.modelport.eu.cc/guides/self-host-gpu-vs-api-break-even.html" />
+  <meta property="og:title" content="Self-Hosting Cloud GPUs vs Serverless LLM APIs: Exact Break-Even Math — TokenLedger" />
+  <meta property="og:description" content="When does renting an H100, A100, L40S, or RTX 4090 with vLLM beat paying per-token APIs? Complete utilization and break-even guide." />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <div id="sponsor-bar" class="sponsor-bar"></div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span>TokenLedger</a>
+      <nav class="main-nav">
+        <a href="/tools/token-cost-calculator.html">API Cost Calculator</a>
+        <a href="/tools/rag-agent-estimator.html">RAG &amp; Agent Cost</a>
+        <a href="/tools/prompt-minifier.html">JSON/Prompt Minifier</a>
+        <a href="/tools/gpu-vs-api-calculator.html">GPU vs API</a>
+        <a href="/compare/index.html">Model Comparisons</a>
+        <a href="/guides/index.html">Guides</a>
+        <a class="nav-cta" href="/advertise.html">Sponsor</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+    <div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/index.html">Guides</a> / Self-Hosting Cloud GPUs vs Serverless LLM APIs: Exact Break-Even Math</div>
+    <article class="prose">
+      <h1>Self-Hosting Cloud GPUs vs Serverless LLM APIs: Exact Break-Even Math</h1>
+      <p class="lead">When does renting an H100, A100, L40S, or RTX 4090 with vLLM beat paying per-token APIs? Complete utilization and break-even guide.</p>
+      <h2>The Hidden Idle-Tax Trap</h2><p>A single H100 at $2.49/hr costs $1,793/month running 24/7. If your app only consumes 5% of its throughput during daytime traffic spikes and sits idle overnight, your effective cost per 1M tokens is often 3x higher than a pay-per-token API.</p><h2>When Self-Hosting Wins</h2><p>Dedicated GPUs beat APIs cleanly once your sustained daily volume crosses 25–40% of GPU batch capacity (typically >15M output tokens/day for an H100 running 70B FP8 models) or when strict data residency requires isolated VPC inference.</p><h2>The Hybrid Middle Ground</h2><p>Before committing to 24/7 reserved GPUs, run open-weights models (DeepSeek V3/R1, Llama 4, Qwen 3) on pay-per-token serverless GPU clouds — you get 80–90% savings vs closed flagships with zero idle GPU burn.</p>
+      <div class="card" style="margin-top:24px;">
+        <h3 style="margin-top:0;">Run the Numbers on Your Own Workload</h3>
+        <div class="btn-row">
+          <a class="btn" href="/tools/token-cost-calculator.html">Multi-Model Cost Calculator</a>
+          <a class="btn btn-secondary" href="/tools/gpu-vs-api-calculator.html">GPU vs API Break-Even</a>
+          <a class="btn btn-secondary" href="/tools/prompt-minifier.html">JSON/Prompt Minifier</a>
+        </div>
+      </div>
+    </article>
+  
+    <section class="featured-strip">
+      <div id="featured-partners"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>TokenLedger</strong> · Free browser-only LLM API cost engineering tools.</div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/tools/token-cost-calculator.html">Calculator</a>
+        <a href="/models/index.html">Model Pricing</a>
+        <a href="/compare/index.html">Comparisons</a>
+        <a href="/guides/index.html">Guides</a>
+        <a href="/advertise.html">Advertise</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js"></script>
+</body>
+</html>

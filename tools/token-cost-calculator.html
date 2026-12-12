@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free LLM API Token Counter &amp; Multi-Model Cost Calculator (2026) — TokenLedger</title>
+  <meta name="description" content="Count prompt tokens locally and compare monthly API costs across 20+ LLMs (GPT-4o, Claude Sonnet 4, Gemini 2.5, DeepSeek V3/R1, Llama 4, Qwen 3, Grok 3) with caching and batch discounts." />
+  <link rel="canonical" href="https://tokens.modelport.eu.cc/tools/token-cost-calculator.html" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <div id="sponsor-bar" class="sponsor-bar"></div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span>TokenLedger</a>
+      <nav class="main-nav">
+        <a href="/tools/token-cost-calculator.html">API Cost Calculator</a>
+        <a href="/tools/rag-agent-estimator.html">RAG &amp; Agent Cost</a>
+        <a href="/tools/prompt-minifier.html">JSON/Prompt Minifier</a>
+        <a href="/tools/gpu-vs-api-calculator.html">GPU vs API</a>
+        <a href="/compare/index.html">Model Comparisons</a>
+        <a href="/guides/index.html">Guides</a>
+        <a class="nav-cta" href="/advertise.html">Sponsor</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumbs"><a href="/">Home</a> / Multi-Model LLM Token &amp; API Cost Calculator</div>
+    <h1>Multi-Model LLM Token Counter &amp; Monthly API Cost Calculator</h1>
+    <p class="lead">Paste your prompt or enter token counts directly. Instantly compare 20+ OpenAI, Anthropic, Google, DeepSeek, Meta Llama, Qwen, Grok, and Mistral APIs side by side — including Prompt Caching and Batch API discounts.</p>
+
+    <div class="card">
+      <div class="btn-row" style="margin-top:0;margin-bottom:14px;">
+        <button class="btn btn-secondary btn-sm" data-preset="support">Preset: SaaS Support Bot</button>
+        <button class="btn btn-secondary btn-sm" data-preset="coding">Preset: Coding Agent Loop</button>
+        <button class="btn btn-secondary btn-sm" data-preset="extract">Preset: High-Volume JSON Extraction</button>
+        <button class="btn btn-secondary btn-sm" data-preset="rag">Preset: Long-Context Document Q&amp;A</button>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label class="field-label" for="prompt-input">Paste Sample Prompt (optional — auto-fills input tokens)</label>
+          <textarea id="prompt-input" placeholder="Paste system + user prompt here to count tokens locally..."></textarea>
+        </div>
+        <div>
+          <div class="grid-2" style="gap:12px;">
+            <div>
+              <label class="field-label" for="in-tokens">Input Tokens / Request</label>
+              <input id="in-tokens" type="number" min="1" value="1800" />
+            </div>
+            <div>
+              <label class="field-label" for="out-tokens">Output Tokens / Request</label>
+              <input id="out-tokens" type="number" min="1" value="450" />
+            </div>
+            <div>
+              <label class="field-label" for="req-day">Requests / Day</label>
+              <input id="req-day" type="number" min="1" value="5000" />
+            </div>
+            <div>
+              <label class="field-label" for="cache-pct">Cached Input Ratio (%)</label>
+              <input id="cache-pct" type="number" min="0" max="100" value="40" />
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <label class="toggle-item"><input type="checkbox" id="batch-mode" /> Apply Batch API Discount (where supported)</label>
+            <label class="toggle-item"><input type="checkbox" id="open-only" /> Open-Weights Models Only</label>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn" id="export-csv">Export Comparison CSV</button>
+            <button class="btn btn-secondary" id="copy-md">Copy Markdown Table</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="label">Monthly Input Tokens</div><div class="value num" id="kpi-in">0</div><div class="sub">30-day volume</div></div>
+        <div class="kpi"><div class="label">Monthly Output Tokens</div><div class="value num" id="kpi-out">0</div><div class="sub">30-day volume</div></div>
+        <div class="kpi"><div class="label">Cheapest Model</div><div class="value green num" id="kpi-min">$0.00</div><div class="sub" id="kpi-min-name">-</div></div>
+        <div class="kpi"><div class="label">Max Potential Savings</div><div class="value accent num" id="kpi-save">$0.00</div><div class="sub">vs highest-priced flagship</div></div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="cost-table">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Provider</th>
+              <th>Context</th>
+              <th>In / Out ($/1M)</th>
+              <th>Per 1k Reqs</th>
+              <th>Monthly Bill (30d)</th>
+              <th>Annual Bill</th>
+            </tr>
+          </thead>
+          <tbody id="cost-tbody"></tbody>
+        </table>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-top:12px;">Reference list prices in USD per 1M tokens. Always verify current tier/region pricing on your provider dashboard before signing annual commitments.</p>
+    </div>
+
+    <section class="featured-strip">
+      <div id="featured-partners"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>TokenLedger</strong> · 100% browser-only LLM cost calculator.</div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/tools/rag-agent-estimator.html">RAG Estimator</a>
+        <a href="/tools/prompt-minifier.html">Minifier</a>
+        <a href="/tools/gpu-vs-api-calculator.html">GPU vs API</a>
+        <a href="/advertise.html">Advertise</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/models-data.js"></script>
+  <script src="/assets/js/site.js"></script>
+  <script>
+    (function () {
+      const promptEl = document.getElementById("prompt-input");
+      const inEl = document.getElementById("in-tokens");
+      const outEl = document.getElementById("out-tokens");
+      const reqEl = document.getElementById("req-day");
+      const cacheEl = document.getElementById("cache-pct");
+      const batchEl = document.getElementById("batch-mode");
+      const openOnlyEl = document.getElementById("open-only");
+      const tbody = document.getElementById("cost-tbody");
+      let lastRows = [];
+
+      const presets = {
+        support: { inTok: 1600, outTok: 350, reqDay: 8000, cachePct: 60 },
+        coding: { inTok: 12000, outTok: 1800, reqDay: 1500, cachePct: 70 },
+        extract: { inTok: 900, outTok: 180, reqDay: 50000, cachePct: 25 },
+        rag: { inTok: 8500, outTok: 600, reqDay: 4000, cachePct: 50 }
+      };
+
+      document.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = presets[btn.dataset.preset];
+          inEl.value = p.inTok;
+          outEl.value = p.outTok;
+          reqEl.value = p.reqDay;
+          cacheEl.value = p.cachePct;
+          promptEl.value = "";
+          render();
+        });
+      });
+
+      promptEl.addEventListener("input", () => {
+        if (promptEl.value.trim()) {
+          inEl.value = window.estimateTokens(promptEl.value);
+        }
+        render();
+      });
+
+      [inEl, outEl, reqEl, cacheEl, batchEl, openOnlyEl].forEach((el) => el.addEventListener("input", render));
+
+      function render() {
+        const inTok = Math.max(1, Number(inEl.value) || 0);
+        const outTok = Math.max(1, Number(outEl.value) || 0);
+        const reqDay = Math.max(1, Number(reqEl.value) || 0);
+        const cacheRatio = Math.min(100, Math.max(0, Number(cacheEl.value) || 0)) / 100;
+        const useBatch = batchEl.checked;
+        const openOnly = openOnlyEl.checked;
+
+        const monthlyReqs = reqDay * 30;
+        const monthlyInM = (inTok * monthlyReqs) / 1e6;
+        const monthlyOutM = (outTok * monthlyReqs) / 1e6;
+
+        document.getElementById("kpi-in").textContent = monthlyInM.toFixed(2) + "M";
+        document.getElementById("kpi-out").textContent = monthlyOutM.toFixed(2) + "M";
+
+        const list = window.TOKENLEDGER_MODELS.filter((m) => !openOnly || m.openWeights).map((m) => {
+          const effInputRate = m.inputPer1M * (1 - cacheRatio) + m.cachedInputPer1M * cacheRatio;
+          const mult = useBatch && m.batchDiscount > 0 ? 1 - m.batchDiscount : 1;
+          const monthly = (monthlyInM * effInputRate + monthlyOutM * m.outputPer1M) * mult;
+          const per1k = (monthly / monthlyReqs) * 1000;
+          return { ...m, monthly, annual: monthly * 12, per1k, effInputRate };
+        });
+
+        list.sort((a, b) => a.monthly - b.monthly);
+        lastRows = list;
+
+        if (list.length) {
+          document.getElementById("kpi-min").textContent = window.formatUSD(list[0].monthly) + "/mo";
+          document.getElementById("kpi-min-name").textContent = list[0].name;
+          const maxCost = list[list.length - 1].monthly;
+          document.getElementById("kpi-save").textContent = window.formatUSD(Math.max(0, maxCost - list[0].monthly)) + "/mo";
+        }
+
+        tbody.innerHTML = list
+          .map((m) => {
+            const tag = m.openWeights
+              ? '<span class="tag open">Open Weights</span>'
+              : m.tier === "reasoning"
+              ? '<span class="tag reasoning">Reasoning</span>'
+              : '<span class="tag flagship">' + m.tier + "</span>";
+            return `<tr>
+              <td><a href="/models/${m.id}-api-pricing.html"><strong>${m.name}</strong></a> ${tag}</td>
+              <td>${m.provider}</td>
+              <td class="num">${m.contextK >= 1000 ? "1M" : m.contextK + "k"}</td>
+              <td class="num">$${m.inputPer1M.toFixed(3)} / $${m.outputPer1M.toFixed(2)}</td>
+              <td class="num">${window.formatUSD(m.per1k)}</td>
+              <td class="num" style="font-weight:700;color:#fff;">${window.formatUSD(m.monthly)}</td>
+              <td class="num" style="color:var(--muted);">${window.formatUSD(m.annual)}</td>
+            </tr>`;
+          })
+          .join("");
+      }
+
+      document.getElementById("export-csv").addEventListener("click", () => {
+        const header = "Model,Provider,ContextK,InputPer1M,OutputPer1M,Per1kReqsUSD,MonthlyUSD,AnnualUSD\n";
+        const body = lastRows
+          .map((r) => `"${r.name}","${r.provider}",${r.contextK},${r.inputPer1M},${r.outputPer1M},${r.per1k.toFixed(4)},${r.monthly.toFixed(2)},${r.annual.toFixed(2)}`)
+          .join("\n");
+        const blob = new Blob([header + body], { type: "text/csv;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "tokenledger-llm-cost-comparison.csv";
+        a.click();
+      });
+
+      document.getElementById("copy-md").addEventListener("click", async () => {
+        const md =
+          "| Model | Provider | In/Out ($/1M) | Monthly Cost | Annual Cost |\n|---|---|---:|---:|---:|\n" +
+          lastRows
+            .slice(0, 12)
+            .map((r) => `| ${r.name} | ${r.provider} | $${r.inputPer1M} / $${r.outputPer1M} | ${window.formatUSD(r.monthly)} | ${window.formatUSD(r.annual)} |`)
+            .join("\n");
+        await navigator.clipboard.writeText(md);
+        const btn = document.getElementById("copy-md");
+        btn.textContent = "Copied Markdown!";
+        setTimeout(() => (btn.textContent = "Copy Markdown Table"), 1800);
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

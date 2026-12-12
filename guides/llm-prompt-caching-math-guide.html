@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt Caching Cost Math: How to Cut LLM Input Bills by 75–90% — TokenLedger</title>
+  <meta name="description" content="Practical engineering breakdown of prompt caching across Claude, OpenAI, Gemini, and DeepSeek, including prefix ordering rules and cache TTL math." />
+  <link rel="canonical" href="https://tokens.modelport.eu.cc/guides/llm-prompt-caching-math-guide.html" />
+  <meta property="og:title" content="Prompt Caching Cost Math: How to Cut LLM Input Bills by 75–90% — TokenLedger" />
+  <meta property="og:description" content="Practical engineering breakdown of prompt caching across Claude, OpenAI, Gemini, and DeepSeek, including prefix ordering rules and cache TTL math." />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <div id="sponsor-bar" class="sponsor-bar"></div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span>TokenLedger</a>
+      <nav class="main-nav">
+        <a href="/tools/token-cost-calculator.html">API Cost Calculator</a>
+        <a href="/tools/rag-agent-estimator.html">RAG &amp; Agent Cost</a>
+        <a href="/tools/prompt-minifier.html">JSON/Prompt Minifier</a>
+        <a href="/tools/gpu-vs-api-calculator.html">GPU vs API</a>
+        <a href="/compare/index.html">Model Comparisons</a>
+        <a href="/guides/index.html">Guides</a>
+        <a class="nav-cta" href="/advertise.html">Sponsor</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+    <div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/index.html">Guides</a> / Prompt Caching Cost Math: How to Cut LLM Input Bills by 75–90%</div>
+    <article class="prose">
+      <h1>Prompt Caching Cost Math: How to Cut LLM Input Bills by 75–90%</h1>
+      <p class="lead">Practical engineering breakdown of prompt caching across Claude, OpenAI, Gemini, and DeepSeek, including prefix ordering rules and cache TTL math.</p>
+      <h2>Why Prompt Caching Matters Most for Agents</h2><p>In multi-turn agents and RAG pipelines, 70%–92% of every request is identical prefix text: system instructions, JSON tool schemas, and retrieved documents. Without caching you pay full input price on every single loop iteration.</p><h2>Prefix Ordering Rule (Non-Negotiable)</h2><p>Prompt caches match strictly from token index 0. Always place static system rules first, tool schemas second, semi-static reference documents third, and dynamic timestamps or user queries at the very end. Putting a changing timestamp on line 1 invalidates 100% of your cache.</p><h2>Real Savings Example</h2><p>On Claude Sonnet 4 ($3.00/1M standard vs $0.30/1M cached read), a 10,000-token static coding context repeated 100,000 times/month drops from $3,000/mo to roughly $330/mo — a 89% savings with zero quality degradation.</p>
+      <div class="card" style="margin-top:24px;">
+        <h3 style="margin-top:0;">Run the Numbers on Your Own Workload</h3>
+        <div class="btn-row">
+          <a class="btn" href="/tools/token-cost-calculator.html">Multi-Model Cost Calculator</a>
+          <a class="btn btn-secondary" href="/tools/gpu-vs-api-calculator.html">GPU vs API Break-Even</a>
+          <a class="btn btn-secondary" href="/tools/prompt-minifier.html">JSON/Prompt Minifier</a>
+        </div>
+      </div>
+    </article>
+  
+    <section class="featured-strip">
+      <div id="featured-partners"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>TokenLedger</strong> · Free browser-only LLM API cost engineering tools.</div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/tools/token-cost-calculator.html">Calculator</a>
+        <a href="/models/index.html">Model Pricing</a>
+        <a href="/compare/index.html">Comparisons</a>
+        <a href="/guides/index.html">Guides</a>
+        <a href="/advertise.html">Advertise</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js"></script>
+</body>
+</html>

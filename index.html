@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TokenLedger — Free LLM API Token Counter, Multi-Model Cost Calculator & GPU Break-Even Toolbox</title>
+  <meta name="description" content="100% browser-only LLM API cost calculator and token counter. Compare OpenAI GPT-4o, Claude Sonnet 4, Gemini 2.5, DeepSeek V3/R1, Llama 4 & Cloud GPU self-hosting costs with zero signup." />
+  <link rel="canonical" href="https://tokens.modelport.eu.cc/" />
+  <meta property="og:title" content="TokenLedger — Free LLM API Token Counter & Multi-Model Cost Calculator" />
+  <meta property="og:description" content="Compare 20+ LLM APIs (GPT-4o, Claude Sonnet 4, Gemini 2.5, DeepSeek V3/R1, Llama 4), estimate RAG/agent bills, minify JSON prompts, and calculate GPU self-hosting break-even locally." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tokens.modelport.eu.cc/" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <div id="sponsor-bar" class="sponsor-bar"></div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span>TokenLedger</a>
+      <nav class="main-nav">
+        <a href="/tools/token-cost-calculator.html">API Cost Calculator</a>
+        <a href="/tools/rag-agent-estimator.html">RAG &amp; Agent Cost</a>
+        <a href="/tools/prompt-minifier.html">JSON/Prompt Minifier</a>
+        <a href="/tools/gpu-vs-api-calculator.html">GPU vs API</a>
+        <a href="/compare/index.html">Model Comparisons</a>
+        <a href="/guides/index.html">Guides</a>
+        <a class="nav-cta" href="/advertise.html">Sponsor</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="pill-row">
+      <span class="pill green">100% Browser-Only · Zero Prompt Logging</span>
+      <span class="pill">20+ Frontier &amp; Open-Weights LLMs</span>
+      <span class="pill">Prompt Caching &amp; Batch API Math</span>
+    </div>
+    <h1>LLM API Token Counter, Cost Comparator &amp; GPU Break-Even Toolbox</h1>
+    <p class="lead">Estimate exact monthly token bills across OpenAI, Anthropic, Google Gemini, DeepSeek, Llama, Qwen, and Grok — or calculate when renting serverless/dedicated GPUs beats per-token APIs. Everything runs locally in your browser.</p>
+
+    <div class="grid-2" style="margin-bottom: 28px;">
+      <a class="card hoverable" href="/tools/token-cost-calculator.html">
+        <div class="pill green" style="display:inline-block;margin-bottom:8px;">FLAGSHIP TOOL</div>
+        <h2 style="margin-top:0;">Multi-Model Token &amp; API Cost Calculator</h2>
+        <p style="color:var(--muted);margin:0;">Paste your real prompt + expected output, set requests/day, toggle Prompt Caching &amp; Batch API discounts, and export a 20-model monthly bill breakdown CSV.</p>
+      </a>
+      <a class="card hoverable" href="/tools/rag-agent-estimator.html">
+        <div class="pill" style="display:inline-block;margin-bottom:8px;">MULTI-TURN &amp; RAG</div>
+        <h2 style="margin-top:0;">RAG &amp; AI Agent Workflow Cost Estimator</h2>
+        <p style="color:var(--muted);margin:0;">Model knowledge-base chunks, top-k retrieval context, system prompts, and agent tool-call loops to avoid 10x surprise bills in production.</p>
+      </a>
+      <a class="card hoverable" href="/tools/prompt-minifier.html">
+        <div class="pill" style="display:inline-block;margin-bottom:8px;">TOKEN OPTIMIZER</div>
+        <h2 style="margin-top:0;">JSON Schema &amp; Prompt Token Minifier</h2>
+        <p style="color:var(--muted);margin:0;">Strip pretty-printed JSON whitespace, redundant boilerplate, and verbose keys locally. Instantly measure tokens saved and monthly USD savings.</p>
+      </a>
+      <a class="card hoverable" href="/tools/gpu-vs-api-calculator.html">
+        <div class="pill" style="display:inline-block;margin-bottom:8px;">INFRASTRUCTURE MATH</div>
+        <h2 style="margin-top:0;">Cloud GPU vs LLM API Break-Even Calculator</h2>
+        <p style="color:var(--muted);margin:0;">Compare renting RTX 4090, L40S, A100, or H100 GPUs (vLLM / SGLang) against hosted token APIs to find your exact daily token break-even point.</p>
+      </a>
+    </div>
+
+    <section class="card">
+      <h2 style="margin-top:0;">Quick Live Token &amp; Cost Snapshot</h2>
+      <p style="color:var(--muted);margin-top:0;">Paste any prompt below for an instant token count and 10,000-request/day monthly bill estimate across top models:</p>
+      <textarea id="quick-prompt" placeholder="Paste a system prompt, user query, or JSON payload here...">You are a senior support engineer. Classify the customer ticket into billing, bug, or feature_request, extract the order_id if present, and respond with a concise JSON object plus a 2-sentence reply draft.</textarea>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="label">Estimated Input Tokens</div><div class="value accent num" id="q-tokens">0</div><div class="sub" id="q-chars">0 chars</div></div>
+        <div class="kpi"><div class="label">DeepSeek V3 (10k req/day)</div><div class="value green num" id="q-ds">$0.00</div><div class="sub">Assuming 250 out tokens/req</div></div>
+        <div class="kpi"><div class="label">GPT-4o (10k req/day)</div><div class="value num" id="q-gpt">$0.00</div><div class="sub">Assuming 250 out tokens/req</div></div>
+        <div class="kpi"><div class="label">Claude Sonnet 4 (10k req/day)</div><div class="value num" id="q-claude">$0.00</div><div class="sub">Assuming 250 out tokens/req</div></div>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="/tools/token-cost-calculator.html">Open Full 20-Model Comparator -&gt;</a>
+        <a class="btn btn-secondary" href="/compare/index.html">Browse 45+ Model-vs-Model Cost Pages</a>
+      </div>
+    </section>
+
+    <section class="featured-strip">
+      <h2>Recommended Infrastructure Partners</h2>
+      <div id="featured-partners"></div>
+    </section>
+
+    <section style="margin-top:32px;">
+      <h2>Popular Model Cost Comparisons &amp; Engineering Playbooks</h2>
+      <div class="grid-3">
+        <a class="card hoverable" href="/compare/gpt-4o-vs-claude-sonnet-4-api-cost.html"><strong>GPT-4o vs Claude Sonnet 4</strong><p style="color:var(--muted);font-size:13px;margin:6px 0 0;">Token pricing, 90% cache read math &amp; monthly SaaS break-even.</p></a>
+        <a class="card hoverable" href="/compare/deepseek-v3-vs-gpt-4o-api-cost.html"><strong>DeepSeek V3 vs GPT-4o</strong><p style="color:var(--muted);font-size:13px;margin:6px 0 0;">How much you save migrating high-volume workloads to open weights.</p></a>
+        <a class="card hoverable" href="/compare/deepseek-r1-vs-o3-mini-api-cost.html"><strong>DeepSeek R1 vs OpenAI o3-mini</strong><p style="color:var(--muted);font-size:13px;margin:6px 0 0;">Reasoning token economics for coding &amp; agent loops.</p></a>
+        <a class="card hoverable" href="/compare/gemini-2-5-flash-vs-gpt-4o-mini-api-cost.html"><strong>Gemini 2.5 Flash vs GPT-4o mini</strong><p style="color:var(--muted);font-size:13px;margin:6px 0 0;">1M-context workhorse vs ultra-cheap classification API.</p></a>
+        <a class="card hoverable" href="/guides/llm-prompt-caching-math-guide.html"><strong>Prompt Caching Cost Math</strong><p style="color:var(--muted);font-size:13px;margin:6px 0 0;">Cut system-prompt &amp; RAG bills by 75–90% without changing models.</p></a>
+        <a class="card hoverable" href="/guides/self-host-gpu-vs-api-break-even.html"><strong>Self-Host GPU vs API Break-Even</strong><p style="color:var(--muted);font-size:13px;margin:6px 0 0;">Exact daily token threshold where renting H100/4090 GPUs pays off.</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>TokenLedger</strong> · Free browser-only LLM API cost engineering tools. Zero server prompt logging.</div>
+      <div class="footer-links">
+        <a href="/tools/token-cost-calculator.html">Calculator</a>
+        <a href="/models/index.html">Model Pricing</a>
+        <a href="/compare/index.html">Comparisons</a>
+        <a href="/guides/index.html">Guides</a>
+        <a href="/advertise.html">Advertise</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/models-data.js"></script>
+  <script src="/assets/js/site.js"></script>
+  <script>
+    (function () {
+      const ta = document.getElementById("quick-prompt");
+      function update() {
+        const text = ta.value || "";
+        const inTok = window.estimateTokens(text);
+        const outTok = 250;
+        const monthlyReqs = 10000 * 30;
+        const inM = (inTok * monthlyReqs) / 1e6;
+        const outM = (outTok * monthlyReqs) / 1e6;
+        const calc = (id) => {
+          const m = window.TOKENLEDGER_MODELS.find((x) => x.id === id);
+          return inM * m.inputPer1M + outM * m.outputPer1M;
+        };
+        document.getElementById("q-tokens").textContent = inTok.toLocaleString();
+        document.getElementById("q-chars").textContent = `${text.length.toLocaleString()} chars`;
+        document.getElementById("q-ds").textContent = window.formatUSD(calc("deepseek-v3")) + "/mo";
+        document.getElementById("q-gpt").textContent = window.formatUSD(calc("gpt-4o")) + "/mo";
+        document.getElementById("q-claude").textContent = window.formatUSD(calc("claude-sonnet-4")) + "/mo";
+      }
+      ta.addEventListener("input", update);
+      update();
+    })();
+  </script>
+</body>
+</html>

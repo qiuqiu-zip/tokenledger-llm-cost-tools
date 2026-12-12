@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSON Schema &amp; Prompt Token Minifier (Save 20–45% LLM Cost) — TokenLedger</title>
+  <meta name="description" content="Minify JSON payloads, tool schemas, and system prompts locally in your browser. Measure exact tokens saved and monthly USD API cost reduction instantly." />
+  <link rel="canonical" href="https://tokens.modelport.eu.cc/tools/prompt-minifier.html" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <div id="sponsor-bar" class="sponsor-bar"></div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span>TokenLedger</a>
+      <nav class="main-nav">
+        <a href="/tools/token-cost-calculator.html">API Cost Calculator</a>
+        <a href="/tools/rag-agent-estimator.html">RAG &amp; Agent Cost</a>
+        <a href="/tools/prompt-minifier.html">JSON/Prompt Minifier</a>
+        <a href="/tools/gpu-vs-api-calculator.html">GPU vs API</a>
+        <a href="/compare/index.html">Model Comparisons</a>
+        <a href="/guides/index.html">Guides</a>
+        <a class="nav-cta" href="/advertise.html">Sponsor</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumbs"><a href="/">Home</a> / JSON &amp; Prompt Token Minifier</div>
+    <h1>JSON Schema &amp; Prompt Token Minifier</h1>
+    <p class="lead">Pretty-printed JSON, redundant markdown dividers, and verbose filler waste 15–45% of your input token budget on every single API call. Compress payloads locally — zero data ever leaves your browser.</p>
+
+    <div class="card">
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div>
+          <label class="field-label" for="m-mode">Optimization Mode</label>
+          <select id="m-mode">
+            <option value="auto">Auto (JSON Minify if valid JSON, else Prompt Compress)</option>
+            <option value="json">Strict JSON Minifier (Strip indentation &amp; spaces)</option>
+            <option value="prompt">Prompt Whitespace &amp; Filler Compressor</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="m-req">Monthly API Calls Using This Payload</label>
+          <input id="m-req" type="number" min="1" value="500000" />
+        </div>
+        <div>
+          <label class="field-label" for="m-rate">Model Input Price ($ / 1M tokens)</label>
+          <input id="m-rate" type="number" step="0.05" min="0.01" value="3.00" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label class="field-label" for="m-in">Original JSON / System Prompt</label>
+          <textarea id="m-in">{
+  "tool_name": "create_support_ticket",
+  "description": "Creates a structured support ticket in the CRM database with priority and tags.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "customer_email": {
+        "type": "string",
+        "description": "Verified email address of the customer"
+      },
+      "priority": {
+        "type": "string",
+        "enum": [
+          "low",
+          "medium",
+          "high",
+          "urgent"
+        ]
+      },
+      "summary": {
+        "type": "string",
+        "description": "Concise 1-sentence issue summary"
+      }
+    },
+    "required": [
+      "customer_email",
+      "priority",
+      "summary"
+    ]
+  }
+}</textarea>
+        </div>
+        <div>
+          <label class="field-label" for="m-out">Minified Output (Ready to Paste)</label>
+          <textarea id="m-out" readonly></textarea>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="btn-copy">Copy Minified Output</button>
+        <button class="btn btn-secondary" id="btn-sample-prompt">Load Sample System Prompt</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="label">Before -> After Tokens</div><div class="value num" id="k-before-after">0 -> 0</div><div class="sub" id="k-chars">0 -> 0 chars</div></div>
+        <div class="kpi"><div class="label">Tokens Saved / Call</div><div class="value green num" id="k-saved">0</div><div class="sub" id="k-pct">0% reduction</div></div>
+        <div class="kpi"><div class="label">Monthly USD Saved</div><div class="value accent num" id="k-usd">$0.00</div><div class="sub">At your input rate</div></div>
+        <div class="kpi"><div class="label">Annual USD Saved</div><div class="value green num" id="k-year">$0.00</div><div class="sub">12-month impact</div></div>
+      </div>
+    </div>
+
+    <section class="featured-strip">
+      <div id="featured-partners"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>TokenLedger</strong> · Browser-only JSON &amp; prompt optimizer.</div>
+      <div class="footer-links"><a href="/">Home</a><a href="/tools/token-cost-calculator.html">API Cost</a><a href="/advertise.html">Advertise</a><a href="/privacy.html">Privacy</a></div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/models-data.js"></script>
+  <script src="/assets/js/site.js"></script>
+  <script>
+    (function () {
+      const inEl = document.getElementById("m-in");
+      const outEl = document.getElementById("m-out");
+      const modeEl = document.getElementById("m-mode");
+      const reqEl = document.getElementById("m-req");
+      const rateEl = document.getElementById("m-rate");
+
+      function compressPrompt(txt) {
+        return txt
+          .replace(/\r\n/g, "\n")
+          .replace(/[ \t]+/g, " ")
+          .replace(/\n{3,}/g, "\n\n")
+          .replace(/^[-=*_]{4,}$/gm, "")
+          .replace(/\b(Please make sure to|Please ensure that you|In order to|It is very important that you|Remember that you should always)\b/gi, "")
+          .replace(/ {2,}/g, " ")
+          .replace(/\n +/g, "\n")
+          .trim();
+      }
+
+      function run() {
+        const raw = inEl.value || "";
+        const mode = modeEl.value;
+        let out = raw;
+        if (mode === "json" || mode === "auto") {
+          try {
+            out = JSON.stringify(JSON.parse(raw));
+          } catch (_) {
+            out = mode === "json" ? "Invalid JSON — switch mode to Prompt Compress." : compressPrompt(raw);
+          }
+        } else {
+          out = compressPrompt(raw);
+        }
+        outEl.value = out;
+
+        const beforeTok = window.estimateTokens(raw);
+        const afterTok = window.estimateTokens(out);
+        const saved = Math.max(0, beforeTok - afterTok);
+        const pct = beforeTok > 0 ? ((saved / beforeTok) * 100).toFixed(1) : "0.0";
+        const calls = Math.max(0, Number(reqEl.value) || 0);
+        const rate = Math.max(0, Number(rateEl.value) || 0);
+        const monthlyUSD = ((saved * calls) / 1e6) * rate;
+
+        document.getElementById("k-before-after").textContent = `${beforeTok} -> ${afterTok}`;
+        document.getElementById("k-chars").textContent = `${raw.length} -> ${out.length} chars`;
+        document.getElementById("k-saved").textContent = `-${saved} tok`;
+        document.getElementById("k-pct").textContent = `${pct}% reduction`;
+        document.getElementById("k-usd").textContent = window.formatUSD(monthlyUSD) + "/mo";
+        document.getElementById("k-year").textContent = window.formatUSD(monthlyUSD * 12) + "/yr";
+      }
+
+      [inEl, modeEl, reqEl, rateEl].forEach((el) => el.addEventListener("input", run));
+
+      document.getElementById("btn-copy").addEventListener("click", async () => {
+        await navigator.clipboard.writeText(outEl.value);
+        const b = document.getElementById("btn-copy");
+        b.textContent = "Copied!";
+        setTimeout(() => (b.textContent = "Copy Minified Output"), 1500);
+      });
+
+      document.getElementById("btn-sample-prompt").addEventListener("click", () => {
+        inEl.value = `========================================
+SYSTEM INSTRUCTIONS
+========================================
+
+Please make sure to carefully read the user's message below.
+
+It is very important that you always respond in valid JSON format.
+
+In order to help our billing team, please ensure that you extract the invoice_id, currency, and amount.
+
+----------------------------------------
+Remember that you should always be polite, concise, and never invent missing fields.`;
+        modeEl.value = "prompt";
+        run();
+      });
+
+      run();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM API Cost Optimization & Token Engineering Guides — TokenLedger</title>
+  <meta name="description" content="Practical engineering guides on prompt caching math, GPU self-hosting break-even, JSON schema minification, RAG chunk sizing, and AI SaaS unit economics." />
+  <link rel="canonical" href="https://tokens.modelport.eu.cc/guides/index.html" />
+  <meta property="og:title" content="LLM API Cost Optimization & Token Engineering Guides — TokenLedger" />
+  <meta property="og:description" content="Practical engineering guides on prompt caching math, GPU self-hosting break-even, JSON schema minification, RAG chunk sizing, and AI SaaS unit economics." />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <div id="sponsor-bar" class="sponsor-bar"></div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span>TokenLedger</a>
+      <nav class="main-nav">
+        <a href="/tools/token-cost-calculator.html">API Cost Calculator</a>
+        <a href="/tools/rag-agent-estimator.html">RAG &amp; Agent Cost</a>
+        <a href="/tools/prompt-minifier.html">JSON/Prompt Minifier</a>
+        <a href="/tools/gpu-vs-api-calculator.html">GPU vs API</a>
+        <a href="/compare/index.html">Model Comparisons</a>
+        <a href="/guides/index.html">Guides</a>
+        <a class="nav-cta" href="/advertise.html">Sponsor</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+      <div class="breadcrumbs"><a href="/">Home</a> / Engineering Guides</div>
+      <h1>LLM Cost Engineering Playbooks</h1>
+      <p class="lead">Concise, math-backed engineering guides for cutting production LLM API bills without sacrificing answer quality.</p>
+      <div class="grid-2">
+        <a class="card hoverable" href="/guides/llm-prompt-caching-math-guide.html"><strong>Prompt Caching Cost Math: How to Cut LLM Input Bills by 75–90%</strong><p style="color:var(--muted);font-size:13px;margin:6px 0 0;">Practical engineering breakdown of prompt caching across Claude, OpenAI, Gemini, and DeepSeek, including prefix ordering rules and cache TTL math.</p></a><a class="card hoverable" href="/guides/self-host-gpu-vs-api-break-even.html"><strong>Self-Hosting Cloud GPUs vs Serverless LLM APIs: Exact Break-Even Math</strong><p style="color:var(--muted);font-size:13px;margin:6px 0 0;">When does renting an H100, A100, L40S, or RTX 4090 with vLLM beat paying per-token APIs? Complete utilization and break-even guide.</p></a><a class="card hoverable" href="/guides/reduce-json-schema-token-overhead.html"><strong>How to Cut JSON Schema & Function-Calling Token Costs by 35%</strong><p style="color:var(--muted);font-size:13px;margin:6px 0 0;">Strip pretty-printed whitespace, shorten redundant descriptions, and batch tool definitions to slash LLM API input token waste.</p></a><a class="card hoverable" href="/guides/rag-chunk-size-cost-tradeoff.html"><strong>RAG Chunk Size & Top-K Cost Optimization Guide</strong><p style="color:var(--muted);font-size:13px;margin:6px 0 0;">Balance retrieval accuracy against monthly LLM token spend by tuning chunk size, top-k, and lightweight reranking.</p></a><a class="card hoverable" href="/guides/batch-api-50-percent-discount-guide.html"><strong>Using LLM Batch APIs to Cut Offline Pipeline Bills by 50%</strong><p style="color:var(--muted);font-size:13px;margin:6px 0 0;">How OpenAI, Anthropic, and Google Batch APIs slash costs by half for classification, enrichment, evals, and nightly summarization.</p></a><a class="card hoverable" href="/guides/model-routing-architecture-cost-savings.html"><strong>LLM Model Routing: Save 65% Without Hurting Output Quality</strong><p style="color:var(--muted);font-size:13px;margin:6px 0 0;">Build a two-tier cascade (fast cheap router + frontier escalation) to keep latency low and API bills predictable.</p></a><a class="card hoverable" href="/guides/reasoning-model-hidden-token-costs.html"><strong>Hidden Thinking Tokens: Budgeting for o3, DeepSeek R1 & Reasoning Models</strong><p style="color:var(--muted);font-size:13px;margin:6px 0 0;">Why reasoning models bill internal chain-of-thought tokens as output tokens — and how to budget accurately.</p></a><a class="card hoverable" href="/guides/ai-saas-unit-economics-margin-guide.html"><strong>AI SaaS Unit Economics: Keeping Gross Margin Above 80%</strong><p style="color:var(--muted);font-size:13px;margin:6px 0 0;">How to price AI features, cap runaway agent loops, and monitor per-user token burn before scaling paid acquisition.</p></a>
+      </div>
+    
+    <section class="featured-strip">
+      <div id="featured-partners"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>TokenLedger</strong> · Free browser-only LLM API cost engineering tools.</div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/tools/token-cost-calculator.html">Calculator</a>
+        <a href="/models/index.html">Model Pricing</a>
+        <a href="/compare/index.html">Comparisons</a>
+        <a href="/guides/index.html">Guides</a>
+        <a href="/advertise.html">Advertise</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js"></script>
+</body>
+</html>

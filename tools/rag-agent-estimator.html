@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG &amp; AI Agent Multi-Turn Workflow Cost Estimator — TokenLedger</title>
+  <meta name="description" content="Estimate monthly token costs for RAG pipelines and multi-step AI agents: embeddings, retrieved top-k chunks, system prompts, and agent tool-call loops." />
+  <link rel="canonical" href="https://tokens.modelport.eu.cc/tools/rag-agent-estimator.html" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <div id="sponsor-bar" class="sponsor-bar"></div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span>TokenLedger</a>
+      <nav class="main-nav">
+        <a href="/tools/token-cost-calculator.html">API Cost Calculator</a>
+        <a href="/tools/rag-agent-estimator.html">RAG &amp; Agent Cost</a>
+        <a href="/tools/prompt-minifier.html">JSON/Prompt Minifier</a>
+        <a href="/tools/gpu-vs-api-calculator.html">GPU vs API</a>
+        <a href="/compare/index.html">Model Comparisons</a>
+        <a href="/guides/index.html">Guides</a>
+        <a class="nav-cta" href="/advertise.html">Sponsor</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumbs"><a href="/">Home</a> / RAG &amp; AI Agent Workflow Cost Estimator</div>
+    <h1>RAG &amp; Multi-Turn AI Agent Cost Estimator</h1>
+    <p class="lead">Single-turn calculators underestimate real AI agent bills by 4x–10x because every tool call re-sends conversation history and retrieved RAG chunks. Model your actual agent loop below.</p>
+
+    <div class="card">
+      <div class="grid-3">
+        <div>
+          <label class="field-label" for="r-model">LLM Generation Model</label>
+          <select id="r-model"></select>
+        </div>
+        <div>
+          <label class="field-label" for="r-dau">Daily Active Users (DAU)</label>
+          <input id="r-dau" type="number" min="1" value="1000" />
+        </div>
+        <div>
+          <label class="field-label" for="r-sessions">User Queries / User / Day</label>
+          <input id="r-sessions" type="number" min="1" value="5" />
+        </div>
+        <div>
+          <label class="field-label" for="r-sys">System + Tool Schema Tokens</label>
+          <input id="r-sys" type="number" min="0" value="1400" />
+        </div>
+        <div>
+          <label class="field-label" for="r-topk">Retrieved RAG Chunks (Top-K)</label>
+          <input id="r-topk" type="number" min="0" value="6" />
+        </div>
+        <div>
+          <label class="field-label" for="r-chunk">Avg Tokens per Chunk</label>
+          <input id="r-chunk" type="number" min="50" value="450" />
+        </div>
+        <div>
+          <label class="field-label" for="r-steps">Agent LLM Calls per Query (Loop Steps)</label>
+          <input id="r-steps" type="number" min="1" max="20" value="3" />
+        </div>
+        <div>
+          <label class="field-label" for="r-out">Output Tokens per LLM Call</label>
+          <input id="r-out" type="number" min="20" value="320" />
+        </div>
+        <div>
+          <label class="field-label" for="r-cache">Prompt Cache Hit Rate (%)</label>
+          <input id="r-cache" type="number" min="0" max="100" value="65" />
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><div class="label">Total Tokens / User Query</div><div class="value num" id="o-tok-q">0</div><div class="sub">Across all loop steps</div></div>
+        <div class="kpi"><div class="label">Cost per 1,000 User Queries</div><div class="value accent num" id="o-cost-1k">$0.00</div><div class="sub">Unit economics</div></div>
+        <div class="kpi"><div class="label">Monthly LLM Bill (30d)</div><div class="value green num" id="o-monthly">$0.00</div><div class="sub" id="o-model-sub">-</div></div>
+        <div class="kpi"><div class="label">Cost per DAU / Month</div><div class="value num" id="o-arpu">$0.00</div><div class="sub">Margin check vs SaaS price</div></div>
+      </div>
+
+      <h3>Same Agent Workflow Across Top Alternatives</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Model</th><th>Monthly Bill</th><th>Cost / User / Mo</th><th>Savings vs Selected</th></tr></thead>
+          <tbody id="r-compare"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <section class="featured-strip">
+      <div id="featured-partners"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>TokenLedger</strong> · Browser-only AI engineering calculators.</div>
+      <div class="footer-links"><a href="/">Home</a><a href="/tools/token-cost-calculator.html">API Cost</a><a href="/advertise.html">Advertise</a><a href="/privacy.html">Privacy</a></div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/models-data.js"></script>
+  <script src="/assets/js/site.js"></script>
+  <script>
+    (function () {
+      const sel = document.getElementById("r-model");
+      window.TOKENLEDGER_MODELS.forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = m.id;
+        opt.textContent = `${m.name} ($${m.inputPer1M}/$${m.outputPer1M})`;
+        if (m.id === "claude-sonnet-4") opt.selected = true;
+        sel.appendChild(opt);
+      });
+
+      const ids = ["r-model", "r-dau", "r-sessions", "r-sys", "r-topk", "r-chunk", "r-steps", "r-out", "r-cache"];
+      ids.forEach((id) => document.getElementById(id).addEventListener("input", calc));
+
+      function calcWorkflowCost(model, inPerQuery, outPerQuery, monthlyQueries, cachePct) {
+        const cacheR = cachePct / 100;
+        const effIn = model.inputPer1M * (1 - cacheR) + model.cachedInputPer1M * cacheR;
+        return ((inPerQuery * monthlyQueries) / 1e6) * effIn + ((outPerQuery * monthlyQueries) / 1e6) * model.outputPer1M;
+      }
+
+      function calc() {
+        const dau = Math.max(1, Number(document.getElementById("r-dau").value) || 1);
+        const sessions = Math.max(1, Number(document.getElementById("r-sessions").value) || 1);
+        const sys = Math.max(0, Number(document.getElementById("r-sys").value) || 0);
+        const topk = Math.max(0, Number(document.getElementById("r-topk").value) || 0);
+        const chunk = Math.max(0, Number(document.getElementById("r-chunk").value) || 0);
+        const steps = Math.max(1, Number(document.getElementById("r-steps").value) || 1);
+        const outStep = Math.max(1, Number(document.getElementById("r-out").value) || 1);
+        const cachePct = Math.min(100, Math.max(0, Number(document.getElementById("r-cache").value) || 0));
+
+        // Multi-turn accumulation: step i sees base context + (i-1) previous outputs
+        const baseContext = sys + topk * chunk + 120;
+        let totalInPerQuery = 0;
+        for (let s = 0; s < steps; s++) {
+          totalInPerQuery += baseContext + s * (outStep + 180);
+        }
+        const totalOutPerQuery = steps * outStep;
+        const monthlyQueries = dau * sessions * 30;
+
+        const selected = window.TOKENLEDGER_MODELS.find((m) => m.id === sel.value) || window.TOKENLEDGER_MODELS[0];
+        const monthly = calcWorkflowCost(selected, totalInPerQuery, totalOutPerQuery, monthlyQueries, cachePct);
+
+        document.getElementById("o-tok-q").textContent = (totalInPerQuery + totalOutPerQuery).toLocaleString();
+        document.getElementById("o-cost-1k").textContent = window.formatUSD((monthly / monthlyQueries) * 1000);
+        document.getElementById("o-monthly").textContent = window.formatUSD(monthly);
+        document.getElementById("o-model-sub").textContent = selected.name;
+        document.getElementById("o-arpu").textContent = window.formatUSD(monthly / dau);
+
+        const benchIds = ["claude-sonnet-4", "gpt-4o", "gemini-2-5-pro", "gemini-2-5-flash", "deepseek-v3", "deepseek-r1", "llama-4-maverick", "gpt-4o-mini"];
+        const rows = benchIds
+          .map((id) => {
+            const m = window.TOKENLEDGER_MODELS.find((x) => x.id === id);
+            const cost = calcWorkflowCost(m, totalInPerQuery, totalOutPerQuery, monthlyQueries, cachePct);
+            return { m, cost };
+          })
+          .sort((a, b) => a.cost - b.cost);
+
+        document.getElementById("r-compare").innerHTML = rows
+          .map(({ m, cost }) => {
+            const diff = monthly - cost;
+            const diffTxt = diff > 0 ? `<span style="color:#4ade80;">Save ${window.formatUSD(diff)}/mo</span>` : diff < 0 ? `<span style="color:#f43f5e;">+${window.formatUSD(-diff)}/mo</span>` : "Selected";
+            return `<tr><td><strong>${m.name}</strong></td><td class="num">${window.formatUSD(cost)}</td><td class="num">${window.formatUSD(cost / dau)}</td><td class="num">${diffTxt}</td></tr>`;
+          })
+          .join("");
+      }
+
+      calc();
+    })();
+  </script>
+</body>
+</html>

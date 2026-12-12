@@ -1,0 +1,30 @@
+{
+  "siteName": "TokenLedger",
+  "siteUrl": "https://tokens.modelport.eu.cc",
+  "topBanner": {
+    "enabled": true,
+    "badge": "FEATURED API & GPU CLOUD",
+    "text": "Run DeepSeek V3/R1, Llama & Qwen APIs or Serverless GPUs at up to 80% lower cost with Novita AI.",
+    "ctaText": "Explore Novita AI ->",
+    "url": "https://novita.ai/"
+  },
+  "featuredCards": [
+    {
+      "badge": "LOWEST OPEN-WEIGHTS API",
+      "name": "Novita AI (LLM API & GPU Cloud)",
+      "desc": "OpenAI-compatible endpoints for DeepSeek, Llama, Qwen & Serverless GPUs. Pay-as-you-go with zero cold-start lock-in.",
+      "cta": "Compare API Credits",
+      "url": "https://novita.ai/"
+    },
+    {
+      "badge": "SPONSOR SLOT ($249/MO)",
+      "name": "Promote Your Inference or GPU Cloud",
+      "desc": "Put your LLM API, vector DB, or GPU cloud in front of AI engineers calculating production token bills.",
+      "cta": "View Sponsorship Rates",
+      "url": "/advertise.html"
+    }
+  ],
+  "analytics": {
+    "ga4Id": ""
+  }
+}

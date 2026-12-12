@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Using LLM Batch APIs to Cut Offline Pipeline Bills by 50% — TokenLedger</title>
+  <meta name="description" content="How OpenAI, Anthropic, and Google Batch APIs slash costs by half for classification, enrichment, evals, and nightly summarization." />
+  <link rel="canonical" href="https://tokens.modelport.eu.cc/guides/batch-api-50-percent-discount-guide.html" />
+  <meta property="og:title" content="Using LLM Batch APIs to Cut Offline Pipeline Bills by 50% — TokenLedger" />
+  <meta property="og:description" content="How OpenAI, Anthropic, and Google Batch APIs slash costs by half for classification, enrichment, evals, and nightly summarization." />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+  <div id="sponsor-bar" class="sponsor-bar"></div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="/"><span class="brand-dot"></span>TokenLedger</a>
+      <nav class="main-nav">
+        <a href="/tools/token-cost-calculator.html">API Cost Calculator</a>
+        <a href="/tools/rag-agent-estimator.html">RAG &amp; Agent Cost</a>
+        <a href="/tools/prompt-minifier.html">JSON/Prompt Minifier</a>
+        <a href="/tools/gpu-vs-api-calculator.html">GPU vs API</a>
+        <a href="/compare/index.html">Model Comparisons</a>
+        <a href="/guides/index.html">Guides</a>
+        <a class="nav-cta" href="/advertise.html">Sponsor</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    
+    <div class="breadcrumbs"><a href="/">Home</a> / <a href="/guides/index.html">Guides</a> / Using LLM Batch APIs to Cut Offline Pipeline Bills by 50%</div>
+    <article class="prose">
+      <h1>Using LLM Batch APIs to Cut Offline Pipeline Bills by 50%</h1>
+      <p class="lead">How OpenAI, Anthropic, and Google Batch APIs slash costs by half for classification, enrichment, evals, and nightly summarization.</p>
+      <h2>What Qualifies for Batch Processing</h2><p>Any job that does not need a live streaming UI response within 3 seconds — lead enrichment, document tagging, nightly digests, synthetic evals, and bulk translation — belongs on a Batch API.</p><h2>Stacking Batch + Model Routing</h2><p>Moving an enrichment job from synchronous GPT-4o ($2.50/$10) to Batch GPT-4o mini ($0.075/$0.30) or DeepSeek V3 cuts total pipeline spend by over 95%.</p>
+      <div class="card" style="margin-top:24px;">
+        <h3 style="margin-top:0;">Run the Numbers on Your Own Workload</h3>
+        <div class="btn-row">
+          <a class="btn" href="/tools/token-cost-calculator.html">Multi-Model Cost Calculator</a>
+          <a class="btn btn-secondary" href="/tools/gpu-vs-api-calculator.html">GPU vs API Break-Even</a>
+          <a class="btn btn-secondary" href="/tools/prompt-minifier.html">JSON/Prompt Minifier</a>
+        </div>
+      </div>
+    </article>
+  
+    <section class="featured-strip">
+      <div id="featured-partners"></div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>TokenLedger</strong> · Free browser-only LLM API cost engineering tools.</div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/tools/token-cost-calculator.html">Calculator</a>
+        <a href="/models/index.html">Model Pricing</a>
+        <a href="/compare/index.html">Comparisons</a>
+        <a href="/guides/index.html">Guides</a>
+        <a href="/advertise.html">Advertise</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/site.js"></script>
+</body>
+</html>
