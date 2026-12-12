@@ -4,17 +4,17 @@
   "topBanner": {
     "enabled": true,
     "badge": "FEATURED API & GPU CLOUD",
-    "text": "Run DeepSeek V3/R1, Llama & Qwen APIs or Serverless GPUs at up to 80% lower cost with Novita AI.",
-    "ctaText": "Explore Novita AI ->",
-    "url": "https://novita.ai/"
+    "text": "Run DeepSeek V3/R1, Llama 4 & Qwen 3 APIs or Serverless GPUs at up to 80% lower cost with Novita AI.",
+    "ctaText": "Try Novita AI API ->",
+    "url": "https://novita.ai/?ref=ogvinwf&utm_source=affiliate"
   },
   "featuredCards": [
     {
       "badge": "LOWEST OPEN-WEIGHTS API",
       "name": "Novita AI (LLM API & GPU Cloud)",
-      "desc": "OpenAI-compatible endpoints for DeepSeek, Llama, Qwen & Serverless GPUs. Pay-as-you-go with zero cold-start lock-in.",
-      "cta": "Compare API Credits",
-      "url": "https://novita.ai/"
+      "desc": "OpenAI-compatible endpoints for 200+ open models (DeepSeek, Llama, Qwen) & Serverless GPUs. Pay-as-you-go with zero lock-in.",
+      "cta": "Explore Novita AI",
+      "url": "https://novita.ai/?ref=ogvinwf&utm_source=affiliate"
     },
     {
       "badge": "SPONSOR SLOT ($249/MO)",
